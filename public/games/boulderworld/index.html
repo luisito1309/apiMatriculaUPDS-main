@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>Boulderworld VR</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="black">
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0px;
+        background: black;
+        overflow: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      
+      #canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        touch-action: none;
+      }
+
+      .xr-button-container {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .button {
+        background: rgba(99, 102, 241, 0.9);
+        border: 2px solid white;
+        border-radius: 50px;
+        padding: 12px 24px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        display: none; /* Hidden until supported */
+        pointer-events: all;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        align-items: center;
+        gap: 10px;
+      }
+
+      .button[data-supported='true'] {
+        display: flex;
+      }
+
+      .button:hover {
+        transform: scale(1.1);
+        background: #6366f1;
+      }
+
+      .button img {
+        width: 24px;
+        height: 24px;
+      }
+    </style>
+
+    
+    <!-- Local Mock SDK -->
+    <script src="dmnshd-sdk.js?v=2"></script>
+    
+    <!-- Main Game Bundle -->
+    <script>
+      const bundleScript = document.createElement('script');
+      bundleScript.type = 'module';
+      bundleScript.src = 'Boulderworld-bundle.js?t=' + Date.now();
+      document.head.appendChild(bundleScript);
+    </script>
+  </head>
+  <body>
+    <canvas id="canvas" tabindex="0"></canvas>
+    
+    <div class="xr-button-container">
+      <a id="vr-button" class="button">
+        <img src="enter_vr.svg" alt="VR" />
+        ENTRAR EN VR
+      </a>
+    </div>
+  </body>
+</html>

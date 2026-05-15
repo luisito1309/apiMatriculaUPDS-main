@@ -1,0 +1,9 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 388" width="537" height="388">
+	<style>
+		.s0 { fill: #000000;stroke: #ffffff;stroke-linejoin: round;stroke-width: 35 } 
+		.s1 { fill: #ffffff } 
+	</style>
+	<path id="Layer 2" fill-rule="evenodd" class="s0" d="m92 18h353c40.87 0 74 33.13 74 74v204c0 40.87-33.13 74-74 74h-353c-40.87 0-74-33.13-74-74v-204c0-40.87 33.13-74 74-74z"/>
+	<path id="ENTER" class="s1" aria-label="ENTER"  d="m173.4 130v-12h-39.1v-12h36.1v-12h-36.1v-12.2h39.1v-12h-51.1v60.2zm61.9 0v-60.2h-11.9v40.1l-30-40.1h-12.1v60.2h12.1v-40.2l30 40.2zm38.5 0v-48.2h20.9v-12h-54v12h21.1v48.2zm78.5 0v-12h-39v-12h36v-12h-36v-12.2h39v-12h-51.1v60.2zm20-30v-18.2h30v18.2zm42 30v-12l-6-6 6-6v-30.1l-6-6.1h-48v60.2h12v-18h18l6 6 6 6.1v5.9z"/>
+	<path id="VR" class="s1" aria-label="VR"  d="m197.6 282.2h-15.4l-30.6-30.6v-92.6h-30.8v108l46 46h46.2l46-46v-108h-30.6v92.6zm112.2-46v-46.4h76.8v46.4zm107.3 76.8v-30.8l-15.1-15.2 15.1-15.4v-77l-15.1-15.6h-123v154h30.8v-46h46l15.4 15.2 15.4 15.6v15.2z"/>
+</svg>

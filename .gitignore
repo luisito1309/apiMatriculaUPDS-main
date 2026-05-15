@@ -1,0 +1,13 @@
+# Laravel
+/vendor/
+/node_modules/
+.env  
+.env PC
+.env SERVE
+/public/storage 
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions 
+/NoSubir
+/docs
+ 

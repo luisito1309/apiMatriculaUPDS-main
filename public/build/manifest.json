@@ -1,0 +1,23 @@
+{
+  "public/image/logoUpdsSFa.png": {
+    "file": "assets/logoUpdsSFa-Xtm2oE65.png",
+    "src": "public/image/logoUpdsSFa.png"
+  },
+  "public/image/noAutorizado.png": {
+    "file": "assets/noAutorizado-CeRr6_tK.png",
+    "src": "public/image/noAutorizado.png"
+  },
+  "resources/js/react/main.jsx": {
+    "file": "assets/main-BRDiKjwK.js",
+    "name": "main",
+    "src": "resources/js/react/main.jsx",
+    "isEntry": true,
+    "css": [
+      "assets/main-VYesxZYF.css"
+    ],
+    "assets": [
+      "assets/logoUpdsSFa-Xtm2oE65.png",
+      "assets/noAutorizado-CeRr6_tK.png"
+    ]
+  }
+}
