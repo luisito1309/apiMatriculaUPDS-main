@@ -36,6 +36,44 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::get('certificados/VerQR/{codigoCertificadoEstudiante}', [CertificadoEstudiantesController::class, 'verQREstudiante']);
 Route::get('certificados/VerPdf/{codigoCertificadoEstudiante}', [CertificadoEstudiantesController::class, 'verPdfEstudiantes']);
 Route::get('islas/imagen/{codigoIsla}', [IslaController::class, 'verImagenIsla']);
+Route::get('/check-embed', function (Illuminate\Http\Request $request) {
+    $url = $request->query('url');
+    if (!$url) {
+        return response()->json(['embeddable' => false, 'error' => 'URL missing'], 400);
+    }
+    try {
+        $response = \Illuminate\Support\Facades\Http::withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+        ])->withOptions([
+            'verify' => false
+        ])->timeout(6)->get($url);
+
+        $xFrame = $response->header('X-Frame-Options');
+        $csp = $response->header('Content-Security-Policy');
+
+        $embeddable = true;
+
+        if (stripos($xFrame, 'deny') !== false || stripos($xFrame, 'sameorigin') !== false) {
+            $embeddable = false;
+        }
+
+        if (stripos($csp, 'frame-ancestors') !== false && (stripos($csp, "'self'") !== false || stripos($csp, 'none') !== false)) {
+            $embeddable = false;
+        }
+
+        return response()->json([
+            'embeddable' => $embeddable,
+            'x_frame_options' => $xFrame,
+            'csp' => $csp,
+            'status' => $response->status()
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'embeddable' => false,
+            'error' => $e->getMessage()
+        ]);
+    }
+});
 
 // =========================
 // RUTAS PROTEGIDAS (JWT)

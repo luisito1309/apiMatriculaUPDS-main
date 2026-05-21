@@ -57,6 +57,8 @@ import CarreraPage from "../../modules/Carreras/pages/CarreraPage";
 
 // VR PAGES
 import DeportivosVR from "../../modules/Minijuego/pages/DeportivosVR";
+import ArcadeVR from "../../modules/Minijuego/pages/ArcadeVR";
+import PuzzlesVR from "../../modules/Minijuego/pages/PuzzlesVR";
 import GameViewVR from "../../modules/Minijuego/pages/GameViewVR";
 
 export const menuConfig = [
@@ -322,13 +324,13 @@ export const menuConfig = [
                 label: "Arcade y Acción Rápida",
                 path: "/vr/arcade",
                 icon: Gamepad2,
-                element: DeportivosVR, // Reusing for now as a category hub
+                element: ArcadeVR, 
             },
             {
                 label: "Puzles y Agilidad Mental",
                 path: "/vr/puzzles",
                 icon: Puzzle,
-                element: DeportivosVR, // Reusing for now
+                element: PuzzlesVR, 
             },
             {
                 label: "Jugar VR",

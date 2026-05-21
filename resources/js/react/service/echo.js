@@ -22,6 +22,8 @@ export function createEcho(token) {
 
         enabledTransports: ["ws", "wss"],
 
+        disableStats: true,
+
         authEndpoint: `${import.meta.env.VITE_API_URL}/broadcasting/auth`,
         
         //authEndpoint: "/api/broadcasting/auth",
